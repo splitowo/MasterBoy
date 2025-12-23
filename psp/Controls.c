@@ -44,7 +44,6 @@ void MiscUpdate()		{
 
 void ControlsUpdate(void)
 {
-	int err = 0;
 	int dataRcvd = 0;
 	static u32 rateCounter = 0;
 

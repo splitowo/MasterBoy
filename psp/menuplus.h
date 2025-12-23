@@ -282,6 +282,8 @@ void makeDir(char *dir);
 void menuShowPaletteList();
 void pspGetStateName(char *name, int slot);
 void pspGetStateNameEx(char *romFile, char *name, int slot);
+void SetTurbo(int value);
+int CheckFichierPalette();
 extern int gblConfigAutoShowCrc, gblModeColorIt;
 extern int gb_lastVramCrc;
 extern int gbUsbAvailable;

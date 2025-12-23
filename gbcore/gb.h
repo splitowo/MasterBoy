@@ -221,6 +221,7 @@ void lcd_set_enable(int layer,char enable);
 char lcd_get_enable(int layer);
 int lcd_get_sprite_count();
 void tilePalReinit();
+void tilePalInit();
 
 // mbc.c
 extern void (*mbc_write)(word adr,byte dat);

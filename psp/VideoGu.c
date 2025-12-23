@@ -491,7 +491,7 @@ void pspScaleImage_core(char *pixels, int srcX0, int srcY0, int srcX1, int srcY1
 				   int srcPitch, int dstX0, int dstY0, int dstX1, int dstY1, int clear)
 #endif
 {
-	int x, i, j;
+	int x, j;
 #ifdef SKIP_BORDERS
 	struct VertexF* vertices;
 #else

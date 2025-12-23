@@ -12,6 +12,8 @@
 #include "shared.h"
 #include "system.h"
 #include "pspcommon.h"
+#include "Controls.h"
+#include "gameboy_render.h"
 
 //Defined here, also in MENUPLUS.C
 #define DEBUG_MODE

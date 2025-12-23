@@ -21,6 +21,7 @@
 // MBC エミュレーション部 (MBC1/2/3/5/7,HuC-1,MMM01,Rumble,RTC,Motion-Sensor,etc...)
 
 #include "gb.h"
+#include "gameboy_render.h"
 
 byte *rom_page;
 byte *sram_page;
