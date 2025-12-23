@@ -22,6 +22,7 @@
 
 #include "../psp/pspcommon.h"
 #include "gb.h"
+#include "../psp/gameboy_render.h"
 //#include "../menu.h"
 
 struct gb_regs g_regs;
@@ -790,7 +791,7 @@ void exiting_lcdc()		{
 	if (crc != gb_lastVramCrc || gblConfigAutoShowCrc)		{
 		OuvreFichierPalette(crc, NULL);
 		if (gblConfigAutoShowCrc)		{
-			sprintf(temp, "New VRAM CRC: %08x", crc);
+			sprintf(temp, "New VRAM CRC: %08lx", crc);
 			menuDisplayStatusMessage(temp, 600);
 		}
 		gb_lastVramCrc = crc;

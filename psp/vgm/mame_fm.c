@@ -112,7 +112,7 @@
 #endif
 #define YM2612UpdateRequest(x) 
 #define AY8910_set_clock(chip,clock)
-#define logerror
+#define logerror(x)
 #define state_save_register_UINT8(mod, ins, name, val, size)
 #define state_save_register_UINT16(mod, ins, name, val, size)
 #define state_save_register_UINT32(mod, ins, name, val, size)
@@ -408,7 +408,7 @@ static INT32 pg_in2,pg_in3,pg_in4;	/* PG input of SLOTs */
 #define LOG_LEVEL LOG_INF
 
 #ifndef __RAINE__
-#define LOG(n,x) if( (n)>=LOG_LEVEL ) logerror x
+#define LOG(n,x) if( (n)>=LOG_LEVEL ) logerror(x)
 #endif
 
 /* ----- limitter ----- */

@@ -946,14 +946,11 @@ void lcd_sprite_render_colored(void *buf,byte scanline)
 	word cur_p[4];
 
 	char sp_size=(g_regs.LCDC&0x04)?true:false;
-	int palnum;
 
 	for (i=39;i>=0;i--){
 		tile=oam[i*4+2];
 		atr=oam[i*4+3];
 		int oldatr = atr;
-//		palnum=(atr>>4)&1;
-//		cur_p=pal[palnum];
 
 		if (sp_size){ // 8*16
 			y=oam[i*4]-1;
@@ -981,18 +978,11 @@ void lcd_sprite_render_colored(void *buf,byte scanline)
 
 		if (atr&0x20) tmp_dat=horizflip(tmp_dat);	// …•½”½“]‚·‚éBsprite‚ÍGB‚Å‚à”½“]‚Å‚«‚é‚ÌH -LCK
 
-		if ((atr>>4) & 1)		{
-			cur_p[0] = tilePalPalette_real[tilePalList[tile]][g_regs.OBP2&0x3];
-			cur_p[1] = tilePalPalette_real[tilePalList[tile]][(g_regs.OBP2>>2)&0x3];
-			cur_p[2] = tilePalPalette_real[tilePalList[tile]][(g_regs.OBP2>>4)&0x3];
-			cur_p[3] = tilePalPalette_real[tilePalList[tile]][(g_regs.OBP2>>6)&0x3];
-		}
-		else	{
-			cur_p[0] = tilePalPalette_real[tilePalList[tile]][g_regs.OBP1&0x3];
-			cur_p[1] = tilePalPalette_real[tilePalList[tile]][(g_regs.OBP1>>2)&0x3];
-			cur_p[2] = tilePalPalette_real[tilePalList[tile]][(g_regs.OBP1>>4)&0x3];
-			cur_p[3] = tilePalPalette_real[tilePalList[tile]][(g_regs.OBP1>>6)&0x3];
-		}
+		byte palette = ((atr>>4) & 1) ? g_regs.OBP2 : g_regs.OBP1;
+		cur_p[0] = tilePalPalette_real[tilePalList[tile]][palette&0x3];
+		cur_p[1] = tilePalPalette_real[tilePalList[tile]][(palette>>2)&0x3];
+		cur_p[2] = tilePalPalette_real[tilePalList[tile]][(palette>>4)&0x3];
+		cur_p[3] = tilePalPalette_real[tilePalList[tile]][(palette>>6)&0x3];
 
 		byte zt=((atr&0x80)?get_ztbl1(x):0);
 		trb(0,zt&0x80,dtwk(tmp_dat>>6));

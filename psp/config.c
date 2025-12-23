@@ -556,7 +556,7 @@ void ScriptSave_Core(VIRTUAL_FILE *f, const INFOS_OBJET *o, int type)		{
 
 			//For tables, we have a lot of work because we must check every entry!
 			if (o->objet[i].type == TYPE_TABLEAU)			{
-				INFOS_TABLEAU *itCurrent = (INFOS_TABLEAU*)value, *itDefault;
+				INFOS_TABLEAU *itCurrent = (INFOS_TABLEAU*)value;
 				value = (int*)itCurrent->tableau;
 				int *adr = getOffsetedAddr(value);
 				if (adr)		{
@@ -708,7 +708,7 @@ void ScriptAjouteProcedures(char *nom_fichier, SUBMENU *s, char *startText)		{
 				str[i]=0;
 				if (i>0)	{
 					i--;
-					while(str[i]==' ' || str[i]=='	' && i>=0)
+					while((str[i]==' ' || str[i]=='	') && i>=0)
 						str[i--]=0;
 				}
 				goto parsingTermine;
@@ -1088,7 +1088,7 @@ int ExecScript(VIRTUAL_FILE *f, char *fonction, char *command)		{
 				str[i]=0;
 				if (i>0)	{
 					i--;
-					while(str[i]==' ' || str[i]=='	' && i>=0)
+					while((str[i]==' ' || str[i]=='	') && i>=0)
 						str[i--]=0;
 				}
 				goto parsingTermine;
@@ -1289,7 +1289,7 @@ sauteEspaces:
 				if (indice < 0 || indice >= it->taille)		{
 error1:
 					if (indice == -1)
-						sprintf(tmp,"Array %s.\nSyntax error.", objet, indice);
+						sprintf(tmp,"Array %s.\nSyntax error.", objet);
 					else
 						sprintf(tmp,"Array %s.\nThe subscript (%i) is out of bounds.", objet, indice);
 					ScriptError(tmp);
@@ -1343,7 +1343,7 @@ error1:
 }
 
 const IDENTIFICATEUR *GetVariableAddress(char *str)		{
-	char objet[1000], *ptr;
+	char objet[1000];
 	int i,j, type;
 	void *handle;
 	INFOS_OBJET *infos;
@@ -1406,9 +1406,6 @@ sauteEspaces:
 			goto sauteEspaces;
 		}
 	}
-
-	//On est prêt pour exécuter une commande!
-	ptr=str+i;
 
 	handle=NULL;
 
