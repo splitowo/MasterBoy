@@ -70,8 +70,6 @@ byte int_invoke_next;
 byte *dma_src_bank;
 byte *dma_dest_bank;
 
-byte _ff6c,_ff72,_ff73,_ff74,_ff75;
-
 int rp_fd=-1;
 unsigned long rp_time;
 byte rp_data;

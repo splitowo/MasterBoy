@@ -226,16 +226,16 @@ static byte cpu_io_read_6B( word adr )
 			ret=renderer_unmap_color(lcd_get_pal(((cg_regs.OCPS>>3)&7)+8)[(cg_regs.OCPS>>1)&3])&0xff;
 */		return ret;
 }
-static byte cpu_io_read_6C( word adr ){ return _ff6c&1 ; }
+static byte cpu_io_read_6C( word adr ){ return 0 ; }
 static byte cpu_io_read_6D( word adr ){ return 0 ; }
 static byte cpu_io_read_6E( word adr ){ return 0 ; }
 static byte cpu_io_read_6F( word adr ){ return 0 ; }
 static byte cpu_io_read_70( word adr ){ return cg_regs.SVBK ; }
 static byte cpu_io_read_71( word adr ){ return ext_mem[0]; }//ext_mem[adr-0xff71]; }
-static byte cpu_io_read_72( word adr ){ return _ff72 ; }
-static byte cpu_io_read_73( word adr ){ return _ff73 ; }
-static byte cpu_io_read_74( word adr ){ return _ff74 ; }
-static byte cpu_io_read_75( word adr ){ return _ff75&0x70 ; }
+static byte cpu_io_read_72( word adr ){ return ext_mem[1] ; }
+static byte cpu_io_read_73( word adr ){ return ext_mem[2] ; }
+static byte cpu_io_read_74( word adr ){ return ext_mem[3] ; }
+static byte cpu_io_read_75( word adr ){ return ext_mem[4]&0x70 ; }
 static byte cpu_io_read_76( word adr ){ return 0; } // ?
 static byte cpu_io_read_77( word adr ){ return 0; } // ?
 static byte cpu_io_read_78( word adr ){ return ext_mem[ 7]; }//ext_mem[adr-0xff71]; }
@@ -859,7 +859,7 @@ static void cpu_io_write_6B( word adr,byte dat )
 	if (cg_regs.OCPS&0x80)
 		cg_regs.OCPS=((cg_regs.OCPS+1)&(0x3f | 0x80));
 }
-static void cpu_io_write_6C( word adr,byte dat ){ _ff6c=dat&1 ; }
+static void cpu_io_write_6C( word adr,byte dat ){ ; }
 static void cpu_io_write_6D( word adr,byte dat ){ ; }
 static void cpu_io_write_6E( word adr,byte dat ){ ; }
 static void cpu_io_write_6F( word adr,byte dat ){ ; }
@@ -873,10 +873,10 @@ static void cpu_io_write_70( word adr,byte dat )
 		ram_bank=ram+0x1000*dat;
 }
 static void cpu_io_write_71( word adr,byte dat ){ ext_mem[0]=dat; }//ext_mem[adr-0xff71]=dat; }
-static void cpu_io_write_72( word adr,byte dat ){ _ff72=dat; }
-static void cpu_io_write_73( word adr,byte dat ){ _ff73=dat; }
-static void cpu_io_write_74( word adr,byte dat ){ _ff74=dat; }
-static void cpu_io_write_75( word adr,byte dat ){ _ff75=dat&0x70; }
+static void cpu_io_write_72( word adr,byte dat ){ ext_mem[1]=dat; }
+static void cpu_io_write_73( word adr,byte dat ){ ext_mem[2]=dat; }
+static void cpu_io_write_74( word adr,byte dat ){ ext_mem[3]=dat; }
+static void cpu_io_write_75( word adr,byte dat ){ ext_mem[4]=dat&0x70; }
 static void cpu_io_write_76( word adr,byte dat ){ ext_mem[ 5]=dat; }//ext_mem[adr-0xff71]=dat; }
 static void cpu_io_write_77( word adr,byte dat ){ ext_mem[ 6]=dat; }//ext_mem[adr-0xff71]=dat; }
 static void cpu_io_write_78( word adr,byte dat ){ ext_mem[ 7]=dat; }//ext_mem[adr-0xff71]=dat; }
