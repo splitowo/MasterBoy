@@ -386,7 +386,7 @@ static void snd_process(word adr,byte dat)
 //		fprintf(file,"[%04X] %02X\n",adr,dat);
 }
 
-static const int sq_wav_dat[4][8]={
+static const short sq_wav_dat[4][8]={
 	{-10000, 10000,-10000,-10000,-10000,-10000,-10000,-10000},
 	{ 10000, 10000,-10000,-10000,-10000,-10000,-10000,-10000},
 	{ 10000, 10000, 10000, 10000,-10000,-10000,-10000,-10000},

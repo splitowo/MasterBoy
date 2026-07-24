@@ -159,7 +159,7 @@ void gb_set_skip(int frame)
 
 void gb_save_state(VIRTUAL_FILE *fd)
 {
-	const int tbl_ram[]={1,1,1,4,16,8}; // 0と1は保険
+	const char tbl_ram[]={1,1,1,4,16,8}; // 0と1は保険
 
 #ifdef CHEAT_SUPPORT
 	if (fd)
@@ -309,7 +309,7 @@ void gb_save_state(VIRTUAL_FILE *fd)
 
 void gb_restore_state(VIRTUAL_FILE *fd)
 {
-	const int tbl_ram[]={1,1,1,4,16,8}; // 0と1は保険
+	const char tbl_ram[]={1,1,1,4,16,8}; // 0と1は保険
 	int gb_type,dmy;
 	
 	read_state(fd, &gb_type, sizeof(int));

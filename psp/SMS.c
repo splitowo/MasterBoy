@@ -37,7 +37,7 @@ void machine_frame(int skip)		{
 
 int gb_save_sram(VIRTUAL_FILE *fd, byte *buf,int size)
 {
-	const int sram_tbl[]={1,1,1,4,16,8};
+	const char sram_tbl[]={1,1,1,4,16,8};
 	int sram_size = 0x2000 * sram_tbl[size];
 
 #ifdef CHEAT_SUPPORT
@@ -100,7 +100,7 @@ int machine_manage_sram(int mode, int force)			{
 					break;
 
 				//Determine if something has changed (using the CRC)
-				const int sram_tbl[]={1,1,1,4,16,8};
+				const char sram_tbl[]={1,1,1,4,16,8};
 				int sram_size = 0x2000 * sram_tbl[rom_get_info()->ram_size];
 
 				if (rom_get_info()->cart_type>=0x0f && rom_get_info()->cart_type<=0x13)			{

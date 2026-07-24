@@ -44,8 +44,6 @@ static byte cpu_io_read_00( word adr )
 		}
 		
 		byte tmp=pad_state;
-		if (g_regs.P1==0x03)
-			return 0xff;
 		switch((g_regs.P1>>4)&0x3){
 		case 0:
 			return 0xC0|((tmp&0x81?0:1)|(tmp&0x42?0:2)|(tmp&0x24?0:4)|(tmp&0x18?0:8));

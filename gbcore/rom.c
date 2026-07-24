@@ -41,12 +41,12 @@ void rom_init()
 
 char rom_has_battery()
 {
-	static const int has_bat[]=
+	static const char has_bat[]=
 		{0,0,0,1,0, 0,1,0,0,1,
 		 0,0,1,1,0, 1,1,0,0,1,
 		 0,0,0,0,0, 0,0,1,0,1,
-		 1,0, 0,0,0,0,0,0,0,0}; // 0x20ˆÈ‰º
-	return has_bat[(info.cart_type>0x20)?3:info.cart_type]==1;
+		 1,0}; // 0x20ˆÈ‰º
+	return has_bat[(info.cart_type>0x20)?3:info.cart_type];
 }
 
 static int rom_get_sram_size()
