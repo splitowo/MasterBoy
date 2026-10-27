@@ -35,15 +35,16 @@ void machine_frame(int skip)		{
 }
 
 
-int gb_save_sram(VIRTUAL_FILE *fd, byte *buf,int size)
+static int gb_save_sram(VIRTUAL_FILE *fd, byte *buf,int size)
 {
 	const char sram_tbl[]={1,1,1,4,16,8};
 	int sram_size = 0x2000 * sram_tbl[size];
+	int rom_has_battery = rom_get_info()->cart_type>=0x0f && rom_get_info()->cart_type<=0x13;
 
 #ifdef CHEAT_SUPPORT
 	cheat_decreate_cheat_map();
 #endif
-	VirtualFileWrite(buf, sram_size, 1, fd);
+	VirtualFileWrite(buf, sram_size + (rom_has_battery ? sizeof(int) : 0), 1, fd);
 #ifdef CHEAT_SUPPORT
 	cheat_create_cheat_map();
 #endif
@@ -52,7 +53,7 @@ int gb_save_sram(VIRTUAL_FILE *fd, byte *buf,int size)
 	return 1;
 }
 
-int gb_load_sram(VIRTUAL_FILE *fd, byte *buf, int bufsize)
+static int gb_load_sram(VIRTUAL_FILE *fd, byte *buf, int bufsize)
 {
 	memset(buf, 0, bufsize);
 	
