@@ -69,7 +69,7 @@ word gbe_getSensor(char x_y)
 
 byte gbe_getTime(int type)
 {
-	unsigned long now=time(NULL)-cur_time;
+	unsigned long now=sceKernelLibcTime(NULL)-cur_time;
 
 	switch(type){
 	case 8: // •b
@@ -88,7 +88,7 @@ byte gbe_getTime(int type)
 
 void gbe_setTime(int type,byte dat)
 {
-	unsigned long now=time(NULL);
+	unsigned long now=sceKernelLibcTime(NULL);
 	unsigned long adj=now-cur_time;
 
 	switch(type){
